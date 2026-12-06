@@ -9,7 +9,7 @@ window.SITE = {
   "availableText": "Available for work",
   "bookCallUrl": "https://cal.com",
   "cvUrl": "",
-  "headline": "Hi, I'm Your Name, a UI/UX designer crafting calm, motion-rich interfaces.",
+  "headline": "Hi, I'm Mostahid, a UI/UX designer crafting calm, motion-rich interfaces.",
   "bio": [
     "Based in Dhaka, Bangladesh, working with teams worldwide. I design mobile apps, dashboards and websites, then bring them to life with motion.",
     "Lately I've been shaping AI products in fintech, health and productivity, from the first wireframe to the final motion prototype and a clean developer handoff."
