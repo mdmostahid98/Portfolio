@@ -134,6 +134,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.55}
   </ol></details>
   <label class="f"><span>GitHub token</span><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
   <label class="tgl"><div><span>Remember me on this computer</span></div><input type="checkbox" id="remember" checked></label>
+  <button class="btn acc" id="pasteGo" style="padding:12px">Paste token &amp; sign in</button>
   <button class="btn pri" id="go" style="padding:12px">Sign in</button>
   <div class="err" id="lerr"></div>
  </div>
@@ -199,6 +200,7 @@ $('#go').onclick=async()=>{token=$('#tok').value.trim();if(!token){$('#lerr').te
  try{await gh('');if($('#remember').checked)store.set('pf_token',token);else store.del('pf_token');$('#tok').value='';await boot()}
  catch(e){$('#lerr').textContent='That token did not work ('+e.message+'). Make sure it has Contents: Read and write on Portfolio.'}
  $('#go').disabled=false};
+$('#pasteGo').onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(t)){$('#lerr').textContent='Your clipboard does not hold a GitHub token. Copy it on GitHub first (the 📋 button next to the token), then try again.';return}$('#tok').value=t;$('#go').click()}catch(e){$('#lerr').textContent='Your browser blocked reading the clipboard. Click the box above, press Cmd+V (Ctrl+V on Windows), then Sign in.'}};
 $('#tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 
 // ---------- load / save
