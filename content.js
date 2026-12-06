@@ -1,6 +1,6 @@
 /* Site content. Edited from /admin — or by hand. Keep it valid JSON after "window.SITE = ". */
 window.SITE = {
-  "name": "Your Name",
+  "name": "Mostahid",
   "role": "UI/UX Designer",
   "location": "Dhaka, Bangladesh",
   "timezone": "GMT+6",
