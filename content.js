@@ -70,24 +70,6 @@ window.SITE = {
   "contactHeading": "Have a product in mind? Let's make it feel calm.",
   "projects": [
     {
-      "name": "Wattwise",
-      "description": "AI solar energy mobile app",
-      "year": 2026,
-      "code": "WTW",
-      "categories": [
-        "Mobile"
-      ],
-      "tag": "Home energy",
-      "details": "Home solar and energy monitoring: live usage, savings and simple analytics.",
-      "image": "work/w04.jpg",
-      "links": [
-        {
-          "type": "Dribbble",
-          "url": "https://dribbble.com/shots/27891572-Smart-Solar-Energy-App-AI-Mobile-App-UI-UX-Design"
-        }
-      ]
-    },
-    {
       "name": "Assessor",
       "description": "AI finance web app",
       "year": 2026,
@@ -106,6 +88,24 @@ window.SITE = {
         {
           "type": "Behance",
           "url": ""
+        }
+      ]
+    },
+    {
+      "name": "Wattwise",
+      "description": "AI solar energy mobile app",
+      "year": 2026,
+      "code": "WTW",
+      "categories": [
+        "Mobile"
+      ],
+      "tag": "Home energy",
+      "details": "Home solar and energy monitoring: live usage, savings and simple analytics.",
+      "image": "work/w04.jpg",
+      "links": [
+        {
+          "type": "Dribbble",
+          "url": "https://dribbble.com/shots/27891572-Smart-Solar-Energy-App-AI-Mobile-App-UI-UX-Design"
         }
       ]
     },
