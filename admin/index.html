@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111;--card:#1a1a1a;--card2:#222;--ink:#f2f2f0;--mut:#9a9a97;--line:rgb(255 255 255/.1);--acc:#a38fff;--ok:#6fdc86;--bad:#ff7a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif}
+.mono{font:12px "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;font-size:15px;width:100%;color:var(--ink);background:#0d0d0d;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:500}
+.btn:hover{background:#2c2c2c}.btn.pri{background:var(--ink);color:#111;border-color:transparent}.btn.pri:hover{opacity:.9}
+.btn.sm{padding:5px 10px;font-size:13px}.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+/* login */
+.login{max-width:520px;margin:10vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;display:grid;gap:16px}
+.login h1{margin:0;font-weight:500;font-size:26px}
+.login ol{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:6px}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+/* app */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 24px;background:rgb(17 17 17/.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header b{font-weight:500}.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status{font-size:13px;color:var(--mut)}.status.dirty{color:#ffcf6b}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;max-width:1100px;margin:0 auto;padding:24px}
+nav.tabs{display:grid;gap:4px;align-content:start;position:sticky;top:80px}
+nav.tabs button{text-align:left;border:0;background:none;color:var(--mut);padding:9px 12px;border-radius:10px}
+nav.tabs button[aria-selected=true]{background:var(--card2);color:var(--ink)}
+.panel{display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+.box h2{margin:0;font-weight:500;font-size:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.li.one{grid-template-columns:1fr auto}
+.proj{border:1px solid var(--line);border-radius:14px;background:#151515}
+.proj>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
+.proj>summary::-webkit-details-marker{display:none}
+.proj .thumb{width:64px;height:48px;border-radius:8px;background:#222 center/cover;flex:none}
+.proj .ttl{flex:1}.proj .ttl b{font-weight:500;display:block}.proj .ttl span{font-size:13px;color:var(--mut)}
+.proj .body{padding:0 14px 16px;display:grid;gap:12px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}.cats label{display:flex;align-items:center;gap:6px;color:var(--ink);background:var(--card2);padding:6px 10px;border-radius:999px;font-size:13px}.cats input{width:auto}
+.img{display:flex;gap:12px;align-items:center}.img .pv{width:160px;aspect-ratio:4/3;border-radius:10px;background:#222 center/cover;flex:none;border:1px solid var(--line)}
+.switch{display:flex;align-items:center;gap:10px;color:var(--ink)}.switch input{width:auto;transform:scale(1.2)}
+.hint{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav.tabs{position:static;display:flex;overflow:auto}.row2,.row3{grid-template-columns:1fr}.li{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--ink);color:#111;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <span class="mono">Portfolio admin</span>
+  <h1>Sign in</h1>
+  <p class="hint">This panel saves straight to your GitHub repo <b id="repoName"></b>. It needs a GitHub access key (a "token") that only you have.</p>
+  <ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+    <li>Name it "Portfolio admin". Under <b>Repository access</b> pick <b>Only select repositories → Portfolio</b>.</li>
+    <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+    <li>Click <b>Generate token</b>, copy it, and paste it below.</li>
+  </ol>
+  <label>GitHub token<input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+  <label class="switch"><input type="checkbox" id="remember" checked> Remember on this computer</label>
+  <button class="btn pri" id="go">Sign in</button>
+  <div class="err" id="lerr"></div>
+</section>
+
+<div id="app" hidden>
+<header><div><b>Portfolio admin</b> <span class="status" id="status">Loading…</span></div>
+  <div class="hr"><a class="btn sm" id="viewSite" target="_blank" rel="noopener">View site ↗</a><button class="btn sm" id="logout">Sign out</button><button class="btn pri" id="save" disabled>Save & publish</button></div></header>
+<div class="wrap">
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main class="panel" id="panel"></main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const OWNER='mdmostahid98',REPO='Portfolio',BRANCH='main',SITE_URL='https://mdmostahid98.github.io/Portfolio/';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token='',data=null,sha=null,dirty=false,tab='profile';
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const b64enc=str=>btoa(unescape(encodeURIComponent(str)));
+const b64dec=b=>decodeURIComponent(escape(atob(b.replace(/\n/g,''))));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
+const status=(m,c='')=>{const s=$('#status');s.textContent=m;s.className='status '+c};
+const gh=async(path,opt={})=>{const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})}});if(!r.ok){let m=r.status+'';try{m+=' '+(await r.json()).message}catch(e){}throw new Error(m)}return r.status===204?null:r.json()};
+$('#repoName').textContent=`${OWNER}/${REPO}`;$('#viewSite').href=SITE_URL;
+
+// ---------- login
+const showLogin=msg=>{$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||''};
+$('#go').onclick=async()=>{token=$('#tok').value.trim();if(!token){$('#lerr').textContent='Paste your token first.';return}
+ $('#go').disabled=true;$('#lerr').textContent='';
+ try{await gh('');if($('#remember').checked)store.set('pf_token',token);else store.del('pf_token');$('#tok').value='';await boot()}
+ catch(e){$('#lerr').textContent='That token did not work ('+e.message+'). Check it has Contents: Read and write on Portfolio.';}
+ $('#go').disabled=false};
+$('#logout').onclick=()=>{if(dirty&&!window.confirmLeave())return;store.del('pf_token');token='';data=null;showLogin('Signed out.')};
+window.confirmLeave=()=>true;
+
+// ---------- load / save
+async function boot(){$('#login').hidden=true;$('#app').hidden=false;status('Loading…');
+ const f=await gh(`/contents/content.js?ref=${BRANCH}`);sha=f.sha;const txt=b64dec(f.content);
+ const m=txt.match(/^\s*window\.SITE\s*=\s*/m);const j=txt.slice(m.index+m[0].length).trim().replace(/;\s*$/,'');data=JSON.parse(j);
+ dirty=false;status('All changes saved','ok');render()}
+const markDirty=()=>{dirty=true;$('#save').disabled=false;status('Unsaved changes','dirty')};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+$('#save').onclick=async()=>{$('#save').disabled=true;status('Saving…');
+ try{const body='/* Site content. Edited from /admin — or by hand. Keep it valid JSON after "window.SITE = ". */\nwindow.SITE = '+JSON.stringify(data,null,2)+';\n';
+  const r=await gh('/contents/content.js',{method:'PUT',body:JSON.stringify({message:'Update site content from admin',content:b64enc(body),sha,branch:BRANCH})});
+  sha=r.content.sha;dirty=false;status('Saved — live in about 1–2 minutes','ok');toast('Saved! The live site updates in 1–2 minutes.')}
+ catch(e){status('Save failed: '+e.message,'bad');$('#save').disabled=false;if(/409|sha/i.test(e.message))toast('Someone else changed the content. Reload the page and try again.')}};
+
+// image upload: resize to max 1600px JPEG and commit
+async function uploadImage(file,path){
+ const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+ const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ const b64=c.toDataURL('image/jpeg',.84).split(',')[1];
+ let old=null;try{old=(await gh(`/contents/${path}?ref=${BRANCH}`)).sha}catch(e){}
+ await gh(`/contents/${path}`,{method:'PUT',body:JSON.stringify({message:'Upload image '+path,content:b64,branch:BRANCH,...(old?{sha:old}:{})})});
+ return c.toDataURL('image/jpeg',.6)}
+const slug=s=>String(s||'img').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'img';
+
+// ---------- form helpers (bind by path)
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{a[k]??={};a=a[k]});a[ks.at(-1)]=v};
+const field=(label,path,{type='text',area=false,hint=''}={})=>`<label>${esc(label)}${area?`<textarea data-p="${path}">${esc(getP(data,path))}</textarea>`:`<input type="${type}" data-p="${path}" value="${esc(getP(data,path))}">`}${hint?`<span class="hint">${esc(hint)}</span>`:''}</label>`;
+const listOf=(title,path,cols)=>{const arr=getP(data,path)||[];return `<div class="box"><h2>${esc(title)}</h2><div class="list">${arr.map((it,i)=>`<div class="li ${cols.length===1?'one':''}">${cols.map(c=>`<input placeholder="${esc(c.ph)}" data-p="${path}.${i}${c.k?'.'+c.k:''}" value="${esc(c.k?it[c.k]:it)}">`).join('')}<button class="btn sm danger" data-del="${path}" data-i="${i}">Remove</button></div>`).join('')}</div><button class="btn sm" data-add="${path}" data-shape='${JSON.stringify(cols.length===1&&!cols[0].k?"":Object.fromEntries(cols.map(c=>[c.k,""])))}'>+ Add</button></div>`};
+
+const TABS={profile:'Profile',hero:'Home intro',about:'About',projects:'Projects',cards:'Focus & experiments',contact:'Contact & links'};
+function render(){
+ $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${v}</button>`).join('');
+ const P=$('#panel');
+ if(tab==='profile')P.innerHTML=`<div class="box"><h2>Profile</h2><div class="row2">${field('Your name','name')}${field('Role / title','role')}</div><div class="row2">${field('Location','location')}${field('Time zone','timezone')}</div>
+  <label class="switch"><input type="checkbox" data-p="available" ${data.available?'checked':''}> Show "available for work" badge</label>${field('Badge text','availableText')}
+  <div class="img"><div class="pv" id="pfpv" style="background-image:url(${SITE_URL}profile.jpg?${Date.now()})"></div><div style="display:grid;gap:8px"><b>Profile photo</b><p class="hint">Shown in the top bar and on the About page. Square photos look best.</p><label class="btn sm" style="display:inline-block;width:auto">Upload new photo<input type="file" accept="image/*" id="pfup" hidden></label></div></div></div>`;
+ if(tab==='hero')P.innerHTML=`<div class="box"><h2>Home intro</h2>${field('Headline','headline',{area:true})}${(data.bio||[]).map((b,i)=>field('Paragraph '+(i+1),'bio.'+i,{area:true})).join('')}</div>${listOf('Skill chips','skills',[{ph:'e.g. Mobile apps'}])}`;
+ if(tab==='about')P.innerHTML=`<div class="box"><h2>About page</h2>${field('Title','aboutTitle')}${field('Intro','aboutIntro',{area:true})}</div>
+  <div class="box"><h2>Currently</h2>${field('Text','currently.text',{area:true})}</div>${listOf('Clients / companies','currently.clients',[{k:'label',ph:'Name'},{k:'url',ph:'https://…'}])}
+  <div class="box"><h2>Toolkit</h2>${field('Text','toolkit.text',{area:true})}</div>${listOf('Tools','toolkit.tools',[{ph:'e.g. Figma'}])}
+  <div class="box"><h2>Work page header</h2>${field('Title','workTitle')}${field('Intro','workIntro',{area:true})}</div>`;
+ if(tab==='contact')P.innerHTML=`<div class="box"><h2>Contact</h2>${field('Email','email',{type:'email'})}${field('Book-a-call link','bookCallUrl',{type:'url',hint:'Calendly, Cal.com or any booking link.'})}${field('CV link (optional)','cvUrl',{type:'url',hint:'A Google Drive or Dropbox link to your CV PDF. Leave empty to hide the button.'})}${field('Contact heading','contactHeading',{area:true})}</div>${listOf('Social links','socials',[{k:'label',ph:'Dribbble'},{k:'url',ph:'https://dribbble.com/you'}])}`;
+ if(tab==='cards')P.innerHTML=['focus','experiments'].map(k=>`<div class="box"><h2>${k==='focus'?'Focus (client work)':'Experiments'}</h2><div class="list">${(data[k]||[]).map((c,i)=>`<div class="row3"><input placeholder="Status" data-p="${k}.${i}.status" value="${esc(c.status)}"><input placeholder="Title" data-p="${k}.${i}.title" value="${esc(c.title)}"><input placeholder="One line" data-p="${k}.${i}.description" value="${esc(c.description)}"></div><button class="btn sm danger" data-del="${k}" data-i="${i}" style="justify-self:start">Remove</button>`).join('')}</div><button class="btn sm" data-add="${k}" data-shape='{"status":"","title":"","description":""}'>+ Add card</button></div>`).join('');
+ if(tab==='projects')renderProjects(P);
+}
+const CATS=['Mobile','Web','Motion','Client'],LT=['Live','Behance','Dribbble','Framer','Figma','Case study'];
+function renderProjects(P){const ps=data.projects||[];
+ P.innerHTML=`<div class="box"><h2>Projects <span class="mono">${ps.length}</span></h2><p class="hint">The first projects show first on the site. Use ↑ ↓ to reorder. Links left empty show as "link soon".</p><button class="btn pri" data-addp>+ Add project</button></div>`+
+ ps.map((p,i)=>`<details class="proj" ${p._open?'open':''} data-i="${i}"><summary><div class="thumb" style="background-image:url(${esc(p._preview||(p.image?SITE_URL+p.image:''))})"></div><div class="ttl"><b>${esc(p.name||'Untitled')}</b><span>${esc(p.description||'')} · ${esc(p.year||'')}</span></div>
+  <button class="btn sm" data-mv="-1" data-i="${i}" ${i?'':'disabled'}>↑</button><button class="btn sm" data-mv="1" data-i="${i}" ${i<ps.length-1?'':'disabled'}>↓</button></summary>
+  <div class="body"><div class="row3"><label>Name<input data-p="projects.${i}.name" value="${esc(p.name)}"></label><label>Short description<input data-p="projects.${i}.description" value="${esc(p.description)}"></label><label>Year<input type="number" data-p="projects.${i}.year" value="${esc(p.year)}"></label></div>
+  <div class="row2"><label>Tag (shown on the cover)<input data-p="projects.${i}.tag" value="${esc(p.tag)}"></label><label>Code (3 letters)<input maxlength="4" data-p="projects.${i}.code" value="${esc(p.code)}"></label></div>
+  <label>Details<textarea data-p="projects.${i}.details">${esc(p.details)}</textarea></label>
+  <div><span class="mono">Categories</span><div class="cats">${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" data-i="${i}" ${(p.categories||[]).includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>
+  <div class="img"><div class="pv" style="background-image:url(${esc(p._preview||(p.image?SITE_URL+p.image:''))})"></div><div style="display:grid;gap:8px"><b>Cover image</b><p class="hint">JPG or PNG. It is resized and uploaded when you pick it.</p><label class="btn sm" style="display:inline-block;width:auto">Upload cover<input type="file" accept="image/*" data-up="${i}" hidden></label></div></div>
+  <div><span class="mono">Links</span><div class="list">${(p.links||[]).map((l,j)=>`<div class="li"><select data-p="projects.${i}.links.${j}.type">${LT.map(t=>`<option ${t===l.type?'selected':''}>${t}</option>`).join('')}</select><input placeholder="https://…" data-p="projects.${i}.links.${j}.url" value="${esc(l.url)}"><button class="btn sm danger" data-del="projects.${i}.links" data-i="${j}">Remove</button></div>`).join('')}</div><button class="btn sm" data-add="projects.${i}.links" data-shape='{"type":"Live","url":""}'>+ Add link</button></div>
+  <button class="btn sm danger" data-delp="${i}" style="justify-self:start">Delete project</button></div></details>`).join('')}
+
+// ---------- events
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render();scrollTo(0,0)}});
+const keepOpen=()=>document.querySelectorAll('.proj').forEach(d=>{const p=data.projects[+d.dataset.i];if(p)p._open=d.open});
+$('#panel').addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(p==null)return;let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number')v=+v||'';setP(data,p,v);markDirty()});
+$('#panel').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.cat){const p=data.projects[+t.dataset.i];p.categories=CATS.filter(c=>c===t.dataset.cat?t.checked:(p.categories||[]).includes(c));markDirty()}
+ if(t.dataset.p&&t.tagName==='SELECT'){setP(data,t.dataset.p,t.value);markDirty()}
+ if(t.dataset.up!=null&&t.files[0]){const i=+t.dataset.up,p=data.projects[i],path=`work/${slug(p.name)}-${Date.now().toString(36)}.jpg`;status('Uploading image…');
+  uploadImage(t.files[0],path).then(pv=>{p.image=path;p._preview=pv;keepOpen();markDirty();render();toast('Image uploaded. Click "Save & publish" to use it.')}).catch(err=>status('Upload failed: '+err.message,'bad'))}
+ if(t.id==='pfup'&&t.files[0]){status('Uploading photo…');uploadImage(t.files[0],'profile.jpg').then(pv=>{$('#pfpv').style.backgroundImage=`url(${pv})`;status(dirty?'Unsaved changes':'Photo updated — live in 1–2 minutes',dirty?'dirty':'ok');toast('Photo uploaded.')}).catch(err=>status('Upload failed: '+err.message,'bad'))}
+});
+$('#panel').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.mv){e.preventDefault();keepOpen();const i=+t.dataset.i,j=i+ +t.dataset.mv,a=data.projects;[a[i],a[j]]=[a[j],a[i]];markDirty();render()}
+ if(t.dataset.add){keepOpen();const arr=getP(data,t.dataset.add)||(setP(data,t.dataset.add,[]),getP(data,t.dataset.add));arr.push(JSON.parse(t.dataset.shape));markDirty();render()}
+ if(t.dataset.del){keepOpen();getP(data,t.dataset.del).splice(+t.dataset.i,1);markDirty();render()}
+ if(t.hasAttribute('data-addp')){keepOpen();data.projects.unshift({name:'New project',description:'',year:new Date().getFullYear(),code:'NEW',categories:[],tag:'',details:'',image:'',links:[],_open:true});markDirty();render()}
+ if(t.dataset.delp!=null){if(!confirmDel(t,data.projects[+t.dataset.delp].name))return;keepOpen();data.projects.splice(+t.dataset.delp,1);markDirty();render()}
+});
+function confirmDel(b,n){if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent='Click again to delete "'+n+'"';setTimeout(()=>{delete b.dataset.armed;b.textContent='Delete project'},3000);return false}
+// strip private fields before saving
+const origStringify=JSON.stringify;JSON.stringify=(v,r,s)=>origStringify(v,r||((k,x)=>k.startsWith('_')?undefined:x),s);
+
+// start
+token=store.get('pf_token')||'';
+if(token)boot().catch(e=>showLogin('Please sign in again ('+e.message+').'));else showLogin();
+}
+</script>
+</body>
+</html>

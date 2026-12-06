@@ -99,6 +99,7 @@ a:hover .ar,button:hover .ar{translate:2px -2px}
 /* image protection: no dragging or long-press saving of work images */
 img,.media,.thumb,.aphoto,.pa{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </style>
+<script src="content.js"></script>
 </head>
 <body>
 
@@ -600,11 +601,52 @@ footer{padding-right:54px}}
 
 
 <script>
+/* Apply window.SITE (content.js) to the page before the main script runs. */
+(function(){
+const S=window.SITE;if(!S)return;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=(el,v)=>{if(el&&v!=null)el.textContent=v};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^(https?:|mailto:|#)/i.test(String(u||'').trim())?String(u).trim():'#';
+document.title=`${S.name} — Portfolio`;
+// profile bar
+T($('#prof .pn b'),S.name);T($('#prof .pn span'),S.role);
+const st=$('#prof .st');if(st){st.style.display=S.available?'':'none'}
+// hero
+T($('#h1'),S.headline);
+const bios=$$('#top .bio');(S.bio||[]).forEach((b,i)=>T(bios[i],b));bios.forEach((b,i)=>{if(!(S.bio||[])[i])b.remove()});
+const hc=$('#top .chips');if(hc)hc.innerHTML=(S.available?`<span class="chip dark"><span class="live"></span>${esc(S.availableText||'Available for work')}</span>`:'')+(S.skills||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
+// about rows (home + about page)
+const chipLinks=a=>(a||[]).map(l=>`<a class="chip" href="${esc(safeUrl(l.url))}"${/^https?:/i.test(l.url||'')?' target="_blank" rel="noopener"':''}>${esc(l.label)} ↗</a>`).join('');
+$$('.about').forEach(sec=>{const rows=sec.querySelectorAll('.arow');
+ if(rows[0]){T(rows[0].querySelector('div>p'),S.currently?.text);const c=rows[0].querySelector('.chips');if(c)c.innerHTML=chipLinks(S.currently?.clients)}
+ if(rows[1]){T(rows[1].querySelector('div>p'),S.toolkit?.text);const c=rows[1].querySelector('.chips');if(c)c.innerHTML=(S.toolkit?.tools||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}
+ if(rows[2]){const c=rows[2].querySelector('.chips');if(c)c.innerHTML=chipLinks(S.socials)+(S.cvUrl?chipLinks([{label:'Download CV',url:S.cvUrl}]):'')}});
+// about page header
+T($('.ahead .ptl'),S.aboutTitle);T($('.ahead .bio'),S.aboutIntro);
+// work page header
+const wv=$('[data-view="work"] .phero');if(wv){T(wv.querySelector('.ptl'),S.workTitle);T(wv.querySelector('.bio'),S.workIntro)}
+// contact
+T($('.contact h2'),S.contactHeading);
+const cp=$('#copy');if(cp){cp.href='mailto:'+S.email;cp.textContent=S.email+' ↗'}
+const cm=$('.crow .mono');if(cm)cm.textContent=`Click to copy · ${S.location.split(',')[0]}, ${S.timezone||''}`.replace(/, $/,'');
+$$('.talk,.book').forEach(a=>{if(a.classList.contains('talk'))a.href=safeUrl(S.bookCallUrl)});
+const cc=$('.contact .chips');if(cc)cc.innerHTML=`<a class="chip dark" href="${esc(safeUrl(S.bookCallUrl))}" target="_blank" rel="noopener">Book a call ↗</a>`+chipLinks((S.socials||[]).slice(0,2));
+// footer
+const fs=$$('footer div:nth-child(2) span');if(fs.length){T(fs[0],S.role);T(fs[1],'Based in '+S.location);T(fs[fs.length-1],`© ${new Date().getFullYear()} ${S.name}`)}
+// data for the main script
+const pal=[['#e3e3e1','#8c9a97','#111111'],['#dadad6','#1e1e1e','#c9ccc8'],['#ecebe7','#b9b39e','#0f0f0f'],['#e4ece6','#7fbf9a','#17221c'],['#e6e8ec','#1b1e24','#c7ccd6']];
+window.SITE_PROJECTS=(S.projects||[]).map((p,i)=>({n:p.name,d:p.description,y:p.year,p:(p.code||p.name.slice(0,3)).toUpperCase(),cat:p.categories||[],t:p.tag||'',info:p.details||'',c:[...pal[i%pal.length],...pal[(i+1)%pal.length]],img:p.image||'',links:(p.links||[]).map(l=>[l.type,l.url||''])}));
+window.SITE_FOCUS=(S.focus||[]).map(c=>[c.status,c.title,c.description,'']);
+window.SITE_EXP=(S.experiments||[]).map(c=>[c.status,c.title,c.description,'']);
+})();
+</script>
+<script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Project list. Links: put real URLs in u:'' — empty ones show as "link soon". */
-const projects=[
+const projects=window.SITE_PROJECTS||[
  {n:'Wattwise',d:'AI solar energy mobile app',y:2026,p:'WTW',cat:['Mobile'],t:'Home energy',info:'Home solar and energy monitoring: live usage, savings and simple analytics.',c:['#ecebe7','#b9b39e','#0f0f0f','#8f8a7e','#d9d3bf','#4b473d'],links:[['Dribbble','https://dribbble.com/shots/27891572-Smart-Solar-Energy-App-AI-Mobile-App-UI-UX-Design']]},
  {n:'Assessor',d:'AI finance web app',y:2026,p:'ASR',cat:['Web'],t:'Finance',info:'An AI-assisted finance workspace: budgets, cash flow and a chat assistant that explains every number.',c:['#e3e3e1','#8c9a97','#111111','#9e9e9a','#cfd6d4','#3b4544'],links:[['Live',''],['Behance','']]},
  {n:'Fello',d:'Deel redesign concept',y:2026,p:'FLO',cat:['Web','Motion'],t:'HR & payroll',info:'A calmer HR and payroll dashboard with an AI support flow, plus a home-to-AI-chat motion piece.',c:['#dadad6','#1e1e1e','#c9ccc8','#6f6f6b','#e9e7e1','#3d3f42'],links:[['Behance',''],['Dribbble','']]},
@@ -628,7 +670,7 @@ const projects=[
 const shapes=['sq','pt','ls','pt'];
 /* demo covers from the Figma "Work" frame */
 const IMGS={Relio:'w01',Assessor:'w14',Fello:'w02',Subly:'w03',Wattwise:'w04','Safe Cash':'w05',Loop:'w06',Finora:'w07',eSIMfo:'w08','Travel App':'w09',Orbix:'w10','AI Note-taker':'w11',Aivo:'w12','Best Card Packs':'w13',Shawahid:'w02',Wendougee:'w10','Personality App':'w05',SWIMR:'w09',Qarii:'w12'};
-const imgOf=p=>`work/${IMGS[p.n]||'w01'}.jpg`;
+const imgOf=p=>p.img||`work/${IMGS[p.n]||'w01'}.jpg`;
 const all=[];
 const lkH=(p)=>p.links.map(([t,u])=>{const live=t==='Live';const ok=/^https?:\/\//.test(u);return ok?`<a class="lk${live?' islive':''}" href="${esc(u)}" target="_blank" rel="noopener"><i></i>${esc(t)} ↗</a>`:`<span class="lk todo${live?' islive':''}" title="Link coming soon"><i></i>${esc(t)}</span>`}).join('');
 $('#projects').innerHTML=`<div class="strip" id="strip">${projects.map((p,pi)=>{const s=shapes[pi%4],ext=pi%2?'MP4':'JPG',cap=`${p.p}.${ext}`,col=p.c[1];all.push({p,i:1,s,cap,col});
@@ -636,8 +678,8 @@ $('#projects').innerHTML=`<div class="strip" id="strip">${projects.map((p,pi)=>{
  <span class="cap2">${esc(cap)}</span><p class="tname"><strong>${esc(p.n)}</strong>, ${esc(p.d)}</p><div class="links">${lkH(p)}</div></div>`}).join('')}</div>`;
 const sq=(n,id)=>{let r='',g=1.5,s=(16-g*(n-1))/n;for(let y=0;y<n;y++)for(let x=0;x<n;x++)r+=`<rect x="${x*(s+g)}" y="${y*(s+g)}" width="${s}" height="${s}"/>`;$(id).innerHTML=r};
 sq(3,'#g3');sq(4,'#g4');
-const focus=[['In progress','Shawahid','Law firm website, designed with AI-assisted flows.','#cfcfcc,#a9a9a5'],['Live','SWIMR','Strava-style milestone badges for swimmers.','#9fb3bd,#64808d'],['Approved','Personality App','Self-discovery app onboarding.','#c9c3b5,#a39b88']];
-const exp=[['2026','Logo motion','Animating my marks frame by frame.','#1b1b1b,#3d3d3d'],['2026','Aivo','Calm meditation app, in motion.','#b7bfb4,#7f8c7b'],['Concept','Qarii','Quran recitation practice app.','#d7d2c4,#b2a98f']];
+const focus=window.SITE_FOCUS||[['In progress','Shawahid','Law firm website, designed with AI-assisted flows.','#cfcfcc,#a9a9a5'],['Live','SWIMR','Strava-style milestone badges for swimmers.','#9fb3bd,#64808d'],['Approved','Personality App','Self-discovery app onboarding.','#c9c3b5,#a39b88']];
+const exp=window.SITE_EXP||[['2026','Logo motion','Animating my marks frame by frame.','#1b1b1b,#3d3d3d'],['2026','Aivo','Calm meditation app, in motion.','#b7bfb4,#7f8c7b'],['Concept','Qarii','Quran recitation practice app.','#d7d2c4,#b2a98f']];
 const cardH=a=>a.map(([s,t,d,g])=>`<a class="card" href="#contact"><div class="thumb"></div><span class="mono">${esc(s)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('');
 $('#focus').innerHTML=cardH(focus);$('#exp').innerHTML=cardH(exp);
 
@@ -658,7 +700,7 @@ const half=words.map((w,i)=>`<span>${i%2?'<em>'+esc(w)+'</em>':esc(w)}${star}</s
 
 let mAnim=null;
 // footer wordmark
-$('#word').innerHTML=[...'Your Name'].map((c,i)=>`<span style="transition-delay:${i*45}ms">${c===' '?'&nbsp;':esc(c)}</span>`).join('');
+$('#word').innerHTML=[...(window.SITE?SITE.name:'Your Name')].map((c,i)=>`<span style="transition-delay:${i*45}ms">${c===' '?'&nbsp;':esc(c)}</span>`).join('');
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv,.sp,.st,.word,#hello').forEach(el=>io.observe(el));
@@ -677,7 +719,7 @@ $('.dock nav').addEventListener('mouseleave',()=>move(active));
 const setActive=id=>{const a=links.find(l=>l.hash==='#'+id);if(!a||a===active)return;active.classList.remove('on');a.classList.add('on');active=a;move(a)};
 document.fonts.ready.then(()=>move(active));addEventListener('resize',()=>move(active));
 const VIEWS=['home','work','about'],views=[...document.querySelectorAll('.view')];
-const TITLES={home:'Your Name — Portfolio',work:'Work — Your Name',about:'About — Your Name'};
+const NM=window.SITE?SITE.name:'Your Name';const TITLES={home:NM+' — Portfolio',work:'Work — '+NM,about:'About — '+NM};
 const route=(first)=>{const h=location.hash.slice(1);if(!first&&!VIEWS.includes(h))return;const v=VIEWS.includes(h)?h:'home';
  views.forEach(el=>{const on=el.dataset.view===v;el.hidden=!on;if(on){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
  setActive(v);document.title=TITLES[v];window.scrollTo({top:0,behavior:'instant'});
@@ -805,7 +847,7 @@ document.querySelectorAll('.mbtn[data-k]').forEach(b=>{const p=projects[+b.datas
 route(true);
 // toast, copy, form
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
-$('#copy').onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText('hello@yourname.com');toast('Email copied — hello@yourname.com')}catch(err){toast('hello@yourname.com')}};
+const EM=window.SITE?SITE.email:'hello@yourname.com';$('#copy').onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(EM);toast('Email copied — '+EM)}catch(err){toast(EM)}};
 }
 </script>
 <script>
