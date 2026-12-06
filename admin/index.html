@@ -208,7 +208,7 @@ async function boot(){$('#login').hidden=true;$('#app').hidden=false;status('Loa
  const f=await gh(`/contents/content.js?ref=${BRANCH}`);sha=f.sha;const txt=b64dec(f.content);
  const m=txt.match(/^\s*window\.SITE\s*=\s*/m);data=JSON.parse(txt.slice(m.index+m[0].length).trim().replace(/;\s*$/,''));
  dirty=false;$('#save').disabled=true;status('Everything is published','ok');render();preview(true)}
-const markDirty=()=>{dirty=true;$('#save').disabled=false;status('Unsaved changes','dirty');preview()};
+const markDirty=()=>{if(/[?&]demo\b/.test(location.search)){preview();return}dirty=true;$('#save').disabled=false;status('Unsaved changes','dirty');preview()};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 async function save(){if(!dirty)return;$('#save').disabled=true;status('Publishing…','busy');
  try{const body='/* Site content. Edited from /admin — or by hand. Keep it valid JSON after "window.SITE = ". */\nwindow.SITE = '+clean()+';\n';
@@ -219,6 +219,7 @@ $('#save').onclick=save;
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save()}});
 
 async function uploadImage(file,path,max=1600){
+ if(/[?&]demo\b/.test(location.search))throw new Error('Image upload needs sign-in (demo mode).');
  if(!file.type.startsWith('image/'))throw new Error('Please choose an image file');
  const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
@@ -342,8 +343,10 @@ ED.addEventListener('dragover',e=>{if(dragI==null)return;const c=e.target.closes
 ED.addEventListener('drop',e=>{if(dragI==null)return;const c=e.target.closest('.proj');e.preventDefault();if(c){const to=+c.dataset.i,a=data.projects,[m]=a.splice(dragI,1);a.splice(to,0,m);markDirty()}dragI=null;render()});
 ED.addEventListener('dragend',()=>{dragI=null;ED.querySelectorAll('.proj').forEach(c=>{c.draggable=false;c.classList.remove('dragging','dropline')})});
 
-token=store.get('pf_token')||'';
-if(token)boot().catch(e=>showLogin('Please sign in again ('+e.message+').'));else showLogin();
+const DEMO=/[?&]demo\b/.test(location.search);
+if(DEMO){(async()=>{$('#login').hidden=true;$('#app').hidden=false;const txt=await(await fetch('../content.js?'+Date.now())).text();const m=txt.match(/^\s*window\.SITE\s*=\s*/m);data=JSON.parse(txt.slice(m.index+m[0].length).trim().replace(/;\s*$/,''));status('Demo mode — changes are not saved','busy');$('#save').textContent='Sign in to publish';$('#save').disabled=false;$('#save').onclick=()=>{location.href=location.pathname};render();preview(true)})();}
+else{token=store.get('pf_token')||'';
+if(token)boot().catch(e=>showLogin('Please sign in again ('+e.message+').'));else showLogin();}
 }
 </script>
 </body>
