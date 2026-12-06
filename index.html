@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-mode="dark">
 <head>
+<!-- © 2026 mdmostahid98. All rights reserved. Do not copy or reuse without permission. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your Name — Portfolio</title>
@@ -94,6 +95,9 @@ a:hover .ar,button:hover .ar{translate:2px -2px}
 .media.img{background-size:cover;background-position:center;background-color:var(--g)}
 .media.img .ov{display:none}.media.img::after{opacity:.5}
 .lb .media.img{background-size:contain;background-repeat:no-repeat;background-color:transparent}
+
+/* image protection: no dragging or long-press saving of work images */
+img,.media,.thumb,.aphoto,.pa{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -912,6 +916,11 @@ function frame(now){
 if(reduce){y=120;requestAnimationFrame(frame);addEventListener('resize',()=>requestAnimationFrame(frame))}
 else requestAnimationFrame(frame);
 }}
+</script>
+<script>
+{const sel='.media,.thumb,.aphoto,.pa,img,#lbm';
+ addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(sel))e.preventDefault()});
+ addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(sel))e.preventDefault()});}
 </script>
 </body>
 </html>
