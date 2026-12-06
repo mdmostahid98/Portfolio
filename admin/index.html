@@ -7,78 +7,157 @@
 <title>Portfolio Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#111;--card:#1a1a1a;--card2:#222;--ink:#f2f2f0;--mut:#9a9a97;--line:rgb(255 255 255/.1);--acc:#a38fff;--ok:#6fdc86;--bad:#ff7a7a}
+:root{--bg:#0c0c0c;--s1:#141414;--s2:#1b1b1b;--s3:#242424;--ink:#f3f3f1;--mut:#8f8f8b;--line:rgb(255 255 255/.08);--line2:rgb(255 255 255/.14);--acc:#8b7bff;--acc2:rgb(139 123 255/.16);--ok:#5fd68a;--warn:#ffc65c;--bad:#ff7070}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif}
-.mono{font:12px "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font:11px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 a{color:var(--acc)}
-button{font:inherit;cursor:pointer}
-input,textarea,select{font:inherit;font-size:15px;width:100%;color:var(--ink);background:#0d0d0d;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
-textarea{min-height:84px;resize:vertical}
-label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
-.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:500}
-.btn:hover{background:#2c2c2c}.btn.pri{background:var(--ink);color:#111;border-color:transparent}.btn.pri:hover{opacity:.9}
-.btn.sm{padding:5px 10px;font-size:13px}.btn.danger{color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:default}
-/* login */
-.login{max-width:520px;margin:10vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;display:grid;gap:16px}
-.login h1{margin:0;font-weight:500;font-size:26px}
-.login ol{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:6px}
-.err{color:var(--bad);font-size:14px;min-height:1em}
-/* app */
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 24px;background:rgb(17 17 17/.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header b{font-weight:500}.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.status{font-size:13px;color:var(--mut)}.status.dirty{color:#ffcf6b}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
-.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;max-width:1100px;margin:0 auto;padding:24px}
-nav.tabs{display:grid;gap:4px;align-content:start;position:sticky;top:80px}
-nav.tabs button{text-align:left;border:0;background:none;color:var(--mut);padding:9px 12px;border-radius:10px}
-nav.tabs button[aria-selected=true]{background:var(--card2);color:var(--ink)}
-.panel{display:grid;gap:18px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
-.box h2{margin:0;font-weight:500;font-size:18px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.list{display:grid;gap:8px}
-.li{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
-.li.one{grid-template-columns:1fr auto}
-.proj{border:1px solid var(--line);border-radius:14px;background:#151515}
-.proj>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
-.proj>summary::-webkit-details-marker{display:none}
-.proj .thumb{width:64px;height:48px;border-radius:8px;background:#222 center/cover;flex:none}
-.proj .ttl{flex:1}.proj .ttl b{font-weight:500;display:block}.proj .ttl span{font-size:13px;color:var(--mut)}
-.proj .body{padding:0 14px 16px;display:grid;gap:12px}
-.cats{display:flex;gap:8px;flex-wrap:wrap}.cats label{display:flex;align-items:center;gap:6px;color:var(--ink);background:var(--card2);padding:6px 10px;border-radius:999px;font-size:13px}.cats input{width:auto}
-.img{display:flex;gap:12px;align-items:center}.img .pv{width:160px;aspect-ratio:4/3;border-radius:10px;background:#222 center/cover;flex:none;border:1px solid var(--line)}
-.switch{display:flex;align-items:center;gap:10px;color:var(--ink)}.switch input{width:auto;transform:scale(1.2)}
-.hint{font-size:13px;color:var(--mut);margin:0}
-@media(max-width:760px){.wrap{grid-template-columns:1fr}nav.tabs{position:static;display:flex;overflow:auto}.row2,.row3{grid-template-columns:1fr}.li{grid-template-columns:1fr}}
-.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--ink);color:#111;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
+button{font:inherit;cursor:pointer;color:inherit}
+svg{flex:none}
+input,textarea,select{font:inherit;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#5c5c59}
+input:hover,textarea:hover,select:hover{border-color:rgb(255 255 255/.22)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+textarea{min-height:88px;resize:vertical;line-height:1.55}
+.f{display:grid;gap:6px}.f>span{font-size:13px;font-weight:500}.f small{color:var(--mut);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--s2);border-radius:10px;padding:8px 14px;font-weight:500;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--s3)}
+.btn.pri{background:var(--ink);color:#0c0c0c;border-color:transparent}.btn.pri:hover{background:#fff}
+.btn.acc{background:var(--acc);color:#fff;border-color:transparent}
+.btn.ghost{background:none;border-color:transparent;color:var(--mut)}.btn.ghost:hover{color:var(--ink);background:var(--s2)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.icon{padding:7px;border-radius:8px}
+.btn.danger{color:var(--bad)}.armed{background:var(--bad)!important;color:#fff!important;border-color:transparent!important}
+.btn:disabled{opacity:.4;cursor:default}
+/* ---- login */
+.login{min-height:100%;display:grid;place-items:center;padding:24px}
+.lcard{width:min(520px,100%);padding:32px;background:var(--s1);border:1px solid var(--line);border-radius:22px;display:grid;gap:18px}
+.lcard h1{margin:0;font-weight:500;font-size:28px;letter-spacing:-.02em}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--mut)}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--s3);color:var(--ink);display:grid;place-items:center;font-size:12px}
+.steps b{color:var(--ink);font-weight:500}
+.err{color:var(--bad);font-size:13px;min-height:1em}
+/* ---- shell */
+.app{height:100vh;display:grid;grid-template-rows:60px 1fr}
+.top{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--s1)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;margin-right:auto}
+.brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#5b8cff);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--s2);color:var(--mut)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.dirty{color:var(--warn);background:rgb(255 198 92/.1)}.pill.ok{color:var(--ok);background:rgb(95 214 138/.1)}.pill.bad{color:var(--bad);background:rgb(255 112 112/.1)}.pill.busy{color:var(--acc);background:var(--acc2)}
+.seg{display:flex;background:var(--s2);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:5px 9px;border-radius:7px;color:var(--mut);display:flex}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.body{display:grid;grid-template-columns:220px 480px 1fr;min-height:0}
+.app.nopv .body{grid-template-columns:220px minmax(0,760px) 0}
+.side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side button{display:flex;align-items:center;gap:11px;border:0;background:none;text-align:left;padding:9px 11px;border-radius:10px;color:var(--mut);font-weight:500}
+.side button:hover{color:var(--ink);background:var(--s1)}
+.side button[aria-current=true]{background:var(--s2);color:var(--ink)}
+.side button[aria-current=true] svg{color:var(--acc)}
+.side .sp{flex:1}
+.side .foot{font-size:12px;color:var(--mut);padding:10px 11px;line-height:1.5}
+.ed{overflow:auto;padding:28px 26px 80px;border-right:1px solid var(--line)}
+.ed h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.ed .lead{margin:4px 0 22px;color:var(--mut)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;margin-bottom:14px}
+.card>h3{margin:0;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card>h3 small{font-weight:400;color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* toggle */
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
+.tgl div{display:grid}.tgl div small{color:var(--mut);font-size:12px}
+.tgl input{appearance:none;width:42px;height:24px;border-radius:999px;background:var(--s3);border:0;padding:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.tgl input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:translate .2s}
+.tgl input:checked{background:var(--acc)}.tgl input:checked::after{translate:18px 0}
+.tgl input:focus{box-shadow:0 0 0 3px var(--acc2)}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 6px 5px 11px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-size:13px}
+.chip button{border:0;background:none;color:var(--mut);padding:2px;border-radius:50%;display:flex}.chip button:hover{color:var(--bad);background:var(--s3)}
+.addchip{display:flex;gap:8px}
+.tog{display:flex;flex-wrap:wrap;gap:6px}
+.tog button{border:1px solid var(--line2);background:none;padding:6px 12px;border-radius:999px;color:var(--mut);font-size:13px}
+.tog button[aria-pressed=true]{background:var(--acc2);border-color:var(--acc);color:var(--ink)}
+/* rows */
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}
+.row.l{grid-template-columns:130px 1fr auto}
+.empty{color:var(--mut);font-size:13px;padding:6px 0}
+/* drop zone */
+.drop{display:grid;place-items:center;gap:4px;text-align:center;border:1.5px dashed var(--line2);border-radius:14px;aspect-ratio:16/10;background:var(--bg) center/cover no-repeat;cursor:pointer;position:relative;overflow:hidden;color:var(--mut);font-size:13px;transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--acc)}
+.drop.has span{opacity:0;transition:opacity .2s;background:rgb(0 0 0/.6);color:#fff;padding:8px 12px;border-radius:999px}
+.drop.has:hover span,.drop.has.over span{opacity:1}
+.drop.round{aspect-ratio:1;width:112px;border-radius:50%}
+.photo{display:flex;gap:18px;align-items:center}
+/* projects */
+.plist{display:grid;gap:8px}
+.proj{background:var(--s1);border:1px solid var(--line);border-radius:14px;transition:border-color .15s}
+.proj.open{border-color:var(--line2)}
+.proj.dragging{opacity:.4}.proj.dropline{box-shadow:0 -2px 0 var(--acc)}
+.ph{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 6px;cursor:pointer}
+.grip{color:#555;cursor:grab;padding:6px 2px;display:flex}.grip:hover{color:var(--ink)}
+.th{width:58px;height:42px;border-radius:8px;background:var(--s3) center/cover;flex:none}
+.pt{flex:1;display:grid}.pt b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--mut);transition:rotate .2s;display:flex}.proj.open .chev{rotate:180deg}
+.pb{padding:16px 16px 18px;display:grid;gap:14px;border-top:1px solid var(--line)}
+/* preview */
+.pv{position:relative;background:#080808;display:grid;grid-template-rows:auto 1fr;min-height:0;overflow:hidden}
+.app.nopv .pv{display:none}
+.pvbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.url{flex:1;font:12px "Geist Mono",monospace;color:var(--mut);background:var(--s1);padding:6px 12px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{position:relative;overflow:hidden}
+.frame{position:absolute;top:0;left:0;transform-origin:top left;border:0;background:#111}
+.stage.mob .frame{top:16px;border-radius:28px;box-shadow:0 0 0 8px #222,0 20px 60px rgb(0 0 0/.6)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 12px;background:var(--ink);color:#0c0c0c;padding:11px 18px;border-radius:12px;font-weight:500;opacity:0;transition:opacity .25s,translate .25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:1180px){.body{grid-template-columns:200px 1fr 0}.pv{display:none}#pvTgl,#dev{display:none}}
+@media(max-width:760px){.app{grid-template-rows:auto 1fr;height:auto;min-height:100vh}.top{flex-wrap:wrap;padding:10px 12px}.body{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side .sp,.side .foot{display:none}.side button{white-space:nowrap}.ed{padding:20px 14px 80px;border:0}.g2{grid-template-columns:1fr}.row,.row.l{grid-template-columns:1fr auto}.row>:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
+
 <section class="login" id="login" hidden>
+ <div class="lcard">
   <span class="mono">Portfolio admin</span>
-  <h1>Sign in</h1>
-  <p class="hint">This panel saves straight to your GitHub repo <b id="repoName"></b>. It needs a GitHub access key (a "token") that only you have.</p>
-  <ol>
-    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
-    <li>Name it "Portfolio admin". Under <b>Repository access</b> pick <b>Only select repositories → Portfolio</b>.</li>
-    <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
-    <li>Click <b>Generate token</b>, copy it, and paste it below.</li>
-  </ol>
-  <label>GitHub token<input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-  <label class="switch"><input type="checkbox" id="remember" checked> Remember on this computer</label>
-  <button class="btn pri" id="go">Sign in</button>
+  <h1>Welcome back</h1>
+  <p style="margin:0;color:var(--mut)">Paste your GitHub token to start editing. You only need to do this once on each computer.</p>
+  <details><summary style="cursor:pointer;color:var(--acc)">Don't have a token yet? Show me how</summary>
+  <ol class="steps" style="margin-top:14px">
+   <li><span>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New token</a>.</span></li>
+   <li><span>Name: <b>Portfolio admin</b>. Repository access: <b>Only select repositories → Portfolio</b>.</span></li>
+   <li><span>Permissions → <b>Contents</b> → <b>Read and write</b>.</span></li>
+   <li><span>Click <b>Generate token</b> and copy the code that starts with <b>github_pat_</b>.</span></li>
+  </ol></details>
+  <label class="f"><span>GitHub token</span><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+  <label class="tgl"><div><span>Remember me on this computer</span></div><input type="checkbox" id="remember" checked></label>
+  <button class="btn pri" id="go" style="padding:12px">Sign in</button>
   <div class="err" id="lerr"></div>
+ </div>
 </section>
 
-<div id="app" hidden>
-<header><div><b>Portfolio admin</b> <span class="status" id="status">Loading…</span></div>
-  <div class="hr"><a class="btn sm" id="viewSite" target="_blank" rel="noopener">View site ↗</a><button class="btn sm" id="logout">Sign out</button><button class="btn pri" id="save" disabled>Save & publish</button></div></header>
-<div class="wrap">
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-  <main class="panel" id="panel"></main>
-</div>
+<div class="app" id="app" hidden>
+ <header class="top">
+  <div class="brand"><i>P</i> Portfolio admin <span class="pill" id="status">Loading…</span></div>
+  <div class="seg" id="dev" role="group" aria-label="Preview size">
+   <button aria-pressed="true" data-dev="desk" title="Desktop preview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+   <button aria-pressed="false" data-dev="mob" title="Mobile preview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></button>
+  </div>
+  <button class="btn ghost sm" id="pvTgl">Hide preview</button>
+  <a class="btn sm" id="viewSite" target="_blank" rel="noopener">Open live site ↗</a>
+  <button class="btn acc" id="save" disabled>Publish changes</button>
+ </header>
+ <div class="body">
+  <nav class="side" id="side"></nav>
+  <main class="ed" id="ed"></main>
+  <section class="pv">
+   <div class="pvbar"><span class="mono">Live preview</span><span class="url" id="pvUrl"></span><button class="btn icon ghost" id="pvReload" title="Reload preview"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+   <div class="stage" id="stage"><iframe class="frame" id="frame" title="Site preview"></iframe></div>
+  </section>
+ </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -90,104 +169,177 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token='',data=null,sha=null,dirty=false,tab='profile';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-const b64enc=str=>btoa(unescape(encodeURIComponent(str)));
+const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
 const b64dec=b=>decodeURIComponent(escape(atob(b.replace(/\n/g,''))));
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
-const status=(m,c='')=>{const s=$('#status');s.textContent=m;s.className='status '+c};
-const gh=async(path,opt={})=>{const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})}});if(!r.ok){let m=r.status+'';try{m+=' '+(await r.json()).message}catch(e){}throw new Error(m)}return r.status===204?null:r.json()};
-$('#repoName').textContent=`${OWNER}/${REPO}`;$('#viewSite').href=SITE_URL;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)};
+const status=(m,c='')=>{const s=$('#status');s.textContent=m;s.className='pill '+c};
+const clean=()=>JSON.stringify(data,(k,v)=>k.startsWith('_')?undefined:v,2);
+const gh=async(path,opt={})=>{const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})}});if(!r.ok){let m=r.status+'';try{m+=' '+(await r.json()).message}catch(e){}throw new Error(m)}return r.json()};
+$('#viewSite').href=SITE_URL;
+
+const I={
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ star:'<path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8L12 16.6 7 19.3l1-5.8-4-4 5.4-.9z"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ grip:'<circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'};
+const ic=(n,s=17)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${n==='grip'?'currentColor':'none'}" stroke="currentColor" stroke-width="${n==='grip'?0:2}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 
 // ---------- login
 const showLogin=msg=>{$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||''};
 $('#go').onclick=async()=>{token=$('#tok').value.trim();if(!token){$('#lerr').textContent='Paste your token first.';return}
  $('#go').disabled=true;$('#lerr').textContent='';
  try{await gh('');if($('#remember').checked)store.set('pf_token',token);else store.del('pf_token');$('#tok').value='';await boot()}
- catch(e){$('#lerr').textContent='That token did not work ('+e.message+'). Check it has Contents: Read and write on Portfolio.';}
+ catch(e){$('#lerr').textContent='That token did not work ('+e.message+'). Make sure it has Contents: Read and write on Portfolio.'}
  $('#go').disabled=false};
-$('#logout').onclick=()=>{if(dirty&&!window.confirmLeave())return;store.del('pf_token');token='';data=null;showLogin('Signed out.')};
-window.confirmLeave=()=>true;
+$('#tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 
 // ---------- load / save
-async function boot(){$('#login').hidden=true;$('#app').hidden=false;status('Loading…');
+async function boot(){$('#login').hidden=true;$('#app').hidden=false;status('Loading…','busy');
  const f=await gh(`/contents/content.js?ref=${BRANCH}`);sha=f.sha;const txt=b64dec(f.content);
- const m=txt.match(/^\s*window\.SITE\s*=\s*/m);const j=txt.slice(m.index+m[0].length).trim().replace(/;\s*$/,'');data=JSON.parse(j);
- dirty=false;status('All changes saved','ok');render()}
-const markDirty=()=>{dirty=true;$('#save').disabled=false;status('Unsaved changes','dirty')};
+ const m=txt.match(/^\s*window\.SITE\s*=\s*/m);data=JSON.parse(txt.slice(m.index+m[0].length).trim().replace(/;\s*$/,''));
+ dirty=false;$('#save').disabled=true;status('Everything is published','ok');render();preview(true)}
+const markDirty=()=>{dirty=true;$('#save').disabled=false;status('Unsaved changes','dirty');preview()};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-$('#save').onclick=async()=>{$('#save').disabled=true;status('Saving…');
- try{const body='/* Site content. Edited from /admin — or by hand. Keep it valid JSON after "window.SITE = ". */\nwindow.SITE = '+JSON.stringify(data,null,2)+';\n';
+async function save(){if(!dirty)return;$('#save').disabled=true;status('Publishing…','busy');
+ try{const body='/* Site content. Edited from /admin — or by hand. Keep it valid JSON after "window.SITE = ". */\nwindow.SITE = '+clean()+';\n';
   const r=await gh('/contents/content.js',{method:'PUT',body:JSON.stringify({message:'Update site content from admin',content:b64enc(body),sha,branch:BRANCH})});
-  sha=r.content.sha;dirty=false;status('Saved — live in about 1–2 minutes','ok');toast('Saved! The live site updates in 1–2 minutes.')}
- catch(e){status('Save failed: '+e.message,'bad');$('#save').disabled=false;if(/409|sha/i.test(e.message))toast('Someone else changed the content. Reload the page and try again.')}};
+  sha=r.content.sha;dirty=false;status('Published — live in 1–2 min','ok');toast('Published! Your live site updates in 1–2 minutes.')}
+ catch(e){status('Publish failed','bad');$('#save').disabled=false;toast(/409|sha/i.test(e.message)?'The content changed somewhere else. Reload this page and try again.':'Publish failed: '+e.message)}}
+$('#save').onclick=save;
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save()}});
 
-// image upload: resize to max 1600px JPEG and commit
-async function uploadImage(file,path){
- const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+async function uploadImage(file,path,max=1600){
+ if(!file.type.startsWith('image/'))throw new Error('Please choose an image file');
+ const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
- const b64=c.toDataURL('image/jpeg',.84).split(',')[1];
+ const url=c.toDataURL('image/jpeg',.85);
  let old=null;try{old=(await gh(`/contents/${path}?ref=${BRANCH}`)).sha}catch(e){}
- await gh(`/contents/${path}`,{method:'PUT',body:JSON.stringify({message:'Upload image '+path,content:b64,branch:BRANCH,...(old?{sha:old}:{})})});
- return c.toDataURL('image/jpeg',.6)}
+ await gh(`/contents/${path}`,{method:'PUT',body:JSON.stringify({message:'Upload image '+path,content:url.split(',')[1],branch:BRANCH,...(old?{sha:old}:{})})});
+ return url}
 const slug=s=>String(s||'img').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'img';
 
-// ---------- form helpers (bind by path)
+// ---------- path helpers
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{a[k]??={};a=a[k]});a[ks.at(-1)]=v};
-const field=(label,path,{type='text',area=false,hint=''}={})=>`<label>${esc(label)}${area?`<textarea data-p="${path}">${esc(getP(data,path))}</textarea>`:`<input type="${type}" data-p="${path}" value="${esc(getP(data,path))}">`}${hint?`<span class="hint">${esc(hint)}</span>`:''}</label>`;
-const listOf=(title,path,cols)=>{const arr=getP(data,path)||[];return `<div class="box"><h2>${esc(title)}</h2><div class="list">${arr.map((it,i)=>`<div class="li ${cols.length===1?'one':''}">${cols.map(c=>`<input placeholder="${esc(c.ph)}" data-p="${path}.${i}${c.k?'.'+c.k:''}" value="${esc(c.k?it[c.k]:it)}">`).join('')}<button class="btn sm danger" data-del="${path}" data-i="${i}">Remove</button></div>`).join('')}</div><button class="btn sm" data-add="${path}" data-shape='${JSON.stringify(cols.length===1&&!cols[0].k?"":Object.fromEntries(cols.map(c=>[c.k,""])))}'>+ Add</button></div>`};
+const arr=p=>{let a=getP(data,p);if(!Array.isArray(a)){a=[];setP(data,p,a)}return a};
 
-const TABS={profile:'Profile',hero:'Home intro',about:'About',projects:'Projects',cards:'Focus & experiments',contact:'Contact & links'};
-function render(){
- $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${v}</button>`).join('');
- const P=$('#panel');
- if(tab==='profile')P.innerHTML=`<div class="box"><h2>Profile</h2><div class="row2">${field('Your name','name')}${field('Role / title','role')}</div><div class="row2">${field('Location','location')}${field('Time zone','timezone')}</div>
-  <label class="switch"><input type="checkbox" data-p="available" ${data.available?'checked':''}> Show "available for work" badge</label>${field('Badge text','availableText')}
-  <div class="img"><div class="pv" id="pfpv" style="background-image:url(${SITE_URL}profile.jpg?${Date.now()})"></div><div style="display:grid;gap:8px"><b>Profile photo</b><p class="hint">Shown in the top bar and on the About page. Square photos look best.</p><label class="btn sm" style="display:inline-block;width:auto">Upload new photo<input type="file" accept="image/*" id="pfup" hidden></label></div></div></div>`;
- if(tab==='hero')P.innerHTML=`<div class="box"><h2>Home intro</h2>${field('Headline','headline',{area:true})}${(data.bio||[]).map((b,i)=>field('Paragraph '+(i+1),'bio.'+i,{area:true})).join('')}</div>${listOf('Skill chips','skills',[{ph:'e.g. Mobile apps'}])}`;
- if(tab==='about')P.innerHTML=`<div class="box"><h2>About page</h2>${field('Title','aboutTitle')}${field('Intro','aboutIntro',{area:true})}</div>
-  <div class="box"><h2>Currently</h2>${field('Text','currently.text',{area:true})}</div>${listOf('Clients / companies','currently.clients',[{k:'label',ph:'Name'},{k:'url',ph:'https://…'}])}
-  <div class="box"><h2>Toolkit</h2>${field('Text','toolkit.text',{area:true})}</div>${listOf('Tools','toolkit.tools',[{ph:'e.g. Figma'}])}
-  <div class="box"><h2>Work page header</h2>${field('Title','workTitle')}${field('Intro','workIntro',{area:true})}</div>`;
- if(tab==='contact')P.innerHTML=`<div class="box"><h2>Contact</h2>${field('Email','email',{type:'email'})}${field('Book-a-call link','bookCallUrl',{type:'url',hint:'Calendly, Cal.com or any booking link.'})}${field('CV link (optional)','cvUrl',{type:'url',hint:'A Google Drive or Dropbox link to your CV PDF. Leave empty to hide the button.'})}${field('Contact heading','contactHeading',{area:true})}</div>${listOf('Social links','socials',[{k:'label',ph:'Dribbble'},{k:'url',ph:'https://dribbble.com/you'}])}`;
- if(tab==='cards')P.innerHTML=['focus','experiments'].map(k=>`<div class="box"><h2>${k==='focus'?'Focus (client work)':'Experiments'}</h2><div class="list">${(data[k]||[]).map((c,i)=>`<div class="row3"><input placeholder="Status" data-p="${k}.${i}.status" value="${esc(c.status)}"><input placeholder="Title" data-p="${k}.${i}.title" value="${esc(c.title)}"><input placeholder="One line" data-p="${k}.${i}.description" value="${esc(c.description)}"></div><button class="btn sm danger" data-del="${k}" data-i="${i}" style="justify-self:start">Remove</button>`).join('')}</div><button class="btn sm" data-add="${k}" data-shape='{"status":"","title":"","description":""}'>+ Add card</button></div>`).join('');
- if(tab==='projects')renderProjects(P);
-}
+// ---------- building blocks
+const F=(label,path,{area,type='text',hint,ph=''}={})=>`<label class="f"><span>${esc(label)}</span>${area?`<textarea data-p="${path}" placeholder="${esc(ph)}">${esc(getP(data,path))}</textarea>`:`<input type="${type}" data-p="${path}" value="${esc(getP(data,path))}" placeholder="${esc(ph)}">`}${hint?`<small>${esc(hint)}</small>`:''}</label>`;
+const T=(label,path,hint)=>`<label class="tgl"><div><span>${esc(label)}</span>${hint?`<small>${esc(hint)}</small>`:''}</div><input type="checkbox" data-p="${path}" ${getP(data,path)?'checked':''}></label>`;
+const Chips=(title,path,ph,hint)=>`<div class="card"><h3>${esc(title)} <small>${arr(path).length}</small></h3>${hint?`<small style="color:var(--mut);margin-top:-8px">${esc(hint)}</small>`:''}
+ <div class="chips">${arr(path).map((c,i)=>`<span class="chip">${esc(c)}<button title="Remove" data-del="${path}" data-i="${i}">${ic('x',13)}</button></span>`).join('')||'<span class="empty">Nothing yet.</span>'}</div>
+ <div class="addchip"><input placeholder="${esc(ph)}" data-chip="${path}"><button class="btn sm" data-chipadd="${path}">Add</button></div></div>`;
+const Links=(title,path,a,b,hint)=>`<div class="card"><h3>${esc(title)} <button class="btn sm" data-add="${path}" data-shape='{"label":"","url":""}'>${ic('plus',14)} Add</button></h3>${hint?`<small style="color:var(--mut);margin-top:-8px">${esc(hint)}</small>`:''}
+ <div class="rows">${arr(path).map((it,i)=>`<div class="row"><input placeholder="${esc(a)}" data-p="${path}.${i}.label" value="${esc(it.label)}"><input type="url" placeholder="${esc(b)}" data-p="${path}.${i}.url" value="${esc(it.url)}"><button class="btn icon ghost" title="Remove" data-del="${path}" data-i="${i}">${ic('x',15)}</button></div>`).join('')||'<span class="empty">Nothing yet.</span>'}</div></div>`;
+const Head=(t,l)=>`<h2>${t}</h2><p class="lead">${l}</p>`;
+
+const TABS=[['profile','Profile','user','#home'],['hero','Home intro','home','#home'],['projects','Projects','grid','#work'],['cards','Focus cards','star','#home'],['about','About page','info','#about'],['contact','Contact & links','mail','#home']];
 const CATS=['Mobile','Web','Motion','Client'],LT=['Live','Behance','Dribbble','Framer','Figma','Case study'];
-function renderProjects(P){const ps=data.projects||[];
- P.innerHTML=`<div class="box"><h2>Projects <span class="mono">${ps.length}</span></h2><p class="hint">The first projects show first on the site. Use ↑ ↓ to reorder. Links left empty show as "link soon".</p><button class="btn pri" data-addp>+ Add project</button></div>`+
- ps.map((p,i)=>`<details class="proj" ${p._open?'open':''} data-i="${i}"><summary><div class="thumb" style="background-image:url(${esc(p._preview||(p.image?SITE_URL+p.image:''))})"></div><div class="ttl"><b>${esc(p.name||'Untitled')}</b><span>${esc(p.description||'')} · ${esc(p.year||'')}</span></div>
-  <button class="btn sm" data-mv="-1" data-i="${i}" ${i?'':'disabled'}>↑</button><button class="btn sm" data-mv="1" data-i="${i}" ${i<ps.length-1?'':'disabled'}>↓</button></summary>
-  <div class="body"><div class="row3"><label>Name<input data-p="projects.${i}.name" value="${esc(p.name)}"></label><label>Short description<input data-p="projects.${i}.description" value="${esc(p.description)}"></label><label>Year<input type="number" data-p="projects.${i}.year" value="${esc(p.year)}"></label></div>
-  <div class="row2"><label>Tag (shown on the cover)<input data-p="projects.${i}.tag" value="${esc(p.tag)}"></label><label>Code (3 letters)<input maxlength="4" data-p="projects.${i}.code" value="${esc(p.code)}"></label></div>
-  <label>Details<textarea data-p="projects.${i}.details">${esc(p.details)}</textarea></label>
-  <div><span class="mono">Categories</span><div class="cats">${CATS.map(c=>`<label><input type="checkbox" data-cat="${c}" data-i="${i}" ${(p.categories||[]).includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>
-  <div class="img"><div class="pv" style="background-image:url(${esc(p._preview||(p.image?SITE_URL+p.image:''))})"></div><div style="display:grid;gap:8px"><b>Cover image</b><p class="hint">JPG or PNG. It is resized and uploaded when you pick it.</p><label class="btn sm" style="display:inline-block;width:auto">Upload cover<input type="file" accept="image/*" data-up="${i}" hidden></label></div></div>
-  <div><span class="mono">Links</span><div class="list">${(p.links||[]).map((l,j)=>`<div class="li"><select data-p="projects.${i}.links.${j}.type">${LT.map(t=>`<option ${t===l.type?'selected':''}>${t}</option>`).join('')}</select><input placeholder="https://…" data-p="projects.${i}.links.${j}.url" value="${esc(l.url)}"><button class="btn sm danger" data-del="projects.${i}.links" data-i="${j}">Remove</button></div>`).join('')}</div><button class="btn sm" data-add="projects.${i}.links" data-shape='{"type":"Live","url":""}'>+ Add link</button></div>
-  <button class="btn sm danger" data-delp="${i}" style="justify-self:start">Delete project</button></div></details>`).join('')}
+const imgSrc=p=>p._preview||(p.image?'../'+p.image:'');
+const photoT=Date.now();
+
+function render(){
+ $('#side').innerHTML=TABS.map(([k,v,i])=>`<button data-tab="${k}" aria-current="${k===tab}">${ic(i)}${v}</button>`).join('')+
+  `<div class="sp"></div><div class="foot">Edit anything, watch the preview, then hit <b style="color:var(--ink)">Publish changes</b>.</div><button id="discard">${ic('undo')}Discard changes</button><button id="logout">${ic('out')}Sign out</button>`;
+ const E=$('#ed'),y=E.scrollTop;let h='';
+ if(tab==='profile')h=Head('Profile','Who you are. This shows in the top bar, page titles and across the site.')+
+  `<div class="card"><div class="photo"><label class="drop round has" data-photo style="background-image:url(${esc(data._photo||'../profile.jpg?'+photoT)})"><input type="file" accept="image/*" hidden data-photoin><span>Change</span></label><div><b style="font-weight:500">Profile photo</b><p style="margin:4px 0 0;color:var(--mut);font-size:13px">Click or drop an image. A square photo looks best.</p></div></div></div>
+  <div class="card"><div class="g2">${F('Your name','name')}${F('Role','role',{ph:'UI/UX Designer'})}</div><div class="g2">${F('Location','location')}${F('Time zone','timezone',{ph:'GMT+6'})}</div></div>
+  <div class="card">${T('Available for work','available','Shows a green "available" badge on the site')}${data.available?F('Badge text','availableText'):''}</div>`;
+ if(tab==='hero')h=Head('Home intro','The first thing visitors read on your home page.')+
+  `<div class="card">${F('Headline','headline',{area:true})}${arr('bio').map((b,i)=>F('Paragraph '+(i+1),'bio.'+i,{area:true})).join('')}</div>`+Chips('Skills','skills','Type a skill and press Enter','Small tags under your intro.');
+ if(tab==='about')h=Head('About page','Your story, who you work with, and the tools you use.')+
+  `<div class="card">${F('Page title','aboutTitle')}${F('Intro','aboutIntro',{area:true})}</div>
+  <div class="card"><h3>Currently</h3>${F('Text','currently.text',{area:true})}</div>`+Links('Clients & companies','currently.clients','Name','https://… (optional)')+
+  `<div class="card"><h3>Toolkit</h3>${F('Text','toolkit.text',{area:true})}</div>`+Chips('Tools','toolkit.tools','e.g. Figma')+
+  `<div class="card"><h3>Work page header</h3>${F('Title','workTitle')}${F('Intro','workIntro',{area:true})}</div>`;
+ if(tab==='contact')h=Head('Contact & links','How people reach you.')+
+  `<div class="card">${F('Email','email',{type:'email'})}${F('Book-a-call link','bookCallUrl',{type:'url',hint:'Calendly, Cal.com or any booking link.',ph:'https://cal.com/you'})}${F('CV link','cvUrl',{type:'url',hint:'Optional. A Google Drive link to your CV PDF. Leave empty to hide.',ph:'https://drive.google.com/…'})}${F('Contact heading','contactHeading',{area:true})}</div>`+Links('Social links','socials','Dribbble','https://dribbble.com/you');
+ if(tab==='cards')h=Head('Focus cards','The small cards on your home page.')+['focus','experiments'].map(k=>`<div class="card"><h3>${k==='focus'?'Focus — client work':'Experiments'} <button class="btn sm" data-add="${k}" data-shape='{"status":"","title":"","description":""}'>${ic('plus',14)} Add card</button></h3>
+  ${arr(k).map((c,i)=>`<div style="display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px"><div class="row l"><input placeholder="Status" data-p="${k}.${i}.status" value="${esc(c.status)}"><input placeholder="Title" data-p="${k}.${i}.title" value="${esc(c.title)}"><button class="btn icon ghost" title="Remove" data-del="${k}" data-i="${i}">${ic('x',15)}</button></div><input placeholder="One-line description" data-p="${k}.${i}.description" value="${esc(c.description)}"></div>`).join('')||'<span class="empty">No cards.</span>'}</div>`).join('');
+ if(tab==='projects'){const ps=arr('projects');h=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div>${Head('Projects',`${ps.length} projects. Drag the dots to reorder — the top ones show first.`)}</div><button class="btn pri" data-addp>${ic('plus',15)} New project</button></div><div class="plist" id="plist">`+
+  ps.map((p,i)=>`<div class="proj ${p._open?'open':''}" data-i="${i}"><div class="ph" data-tglp="${i}"><span class="grip" title="Drag to reorder">${ic('grip',16)}</span><div class="th" style="background-image:url(${esc(imgSrc(p))})"></div><div class="pt"><b>${esc(p.name||'Untitled')}</b><span>${esc([p.description,p.year,(p.categories||[]).join(', ')].filter(Boolean).join(' · '))}</span></div><span class="chev">${ic('chev')}</span></div>
+  ${p._open?`<div class="pb">
+   <label class="drop ${imgSrc(p)?'has':''}" data-dropi="${i}" style="background-image:url(${esc(imgSrc(p))})"><input type="file" accept="image/*" hidden data-up="${i}"><span>${imgSrc(p)?'Click or drop to replace cover':'Click or drop a cover image here'}</span></label>
+   <div class="g2">${F('Project name','projects.'+i+'.name')}${F('Year','projects.'+i+'.year',{type:'number'})}</div>
+   ${F('Short description','projects.'+i+'.description',{ph:'Fintech mobile app'})}
+   ${F('Details','projects.'+i+'.details',{area:true,ph:'What you did, the challenge, the result…'})}
+   <div class="g2">${F('Tag on cover','projects.'+i+'.tag',{ph:'e.g. Case study'})}${F('Short code','projects.'+i+'.code',{ph:'3 letters',hint:'Shown when there is no image'})}</div>
+   <div class="f"><span>Categories</span><div class="tog">${CATS.map(c=>`<button aria-pressed="${(p.categories||[]).includes(c)}" data-cat="${c}" data-i="${i}">${c}</button>`).join('')}</div></div>
+   <div class="f"><span>Links</span><div class="rows">${(p.links||[]).map((l,j)=>`<div class="row l"><select data-p="projects.${i}.links.${j}.type">${LT.map(t=>`<option ${t===l.type?'selected':''}>${t}</option>`).join('')}</select><input type="url" placeholder="https://…" data-p="projects.${i}.links.${j}.url" value="${esc(l.url)}"><button class="btn icon ghost" title="Remove" data-del="projects.${i}.links" data-i="${j}">${ic('x',15)}</button></div>`).join('')}</div><button class="btn sm" style="justify-self:start" data-add="projects.${i}.links" data-shape='{"type":"Live","url":""}'>${ic('plus',14)} Add link</button></div>
+   <div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:14px"><button class="btn sm danger" data-delp="${i}">Delete project</button><button class="btn sm" data-tglp="${i}">Done</button></div>
+  </div>`:''}</div>`).join('')+'</div>'}
+ E.innerHTML=h;E.scrollTop=y;
+}
+
+// ---------- preview (same-origin iframe reads parent.PREVIEW_SITE)
+const frame=$('#frame'),stage=$('#stage');let dev='desk',pvTimer,pvY=0;
+const pvHash=()=>TABS.find(t=>t[0]===tab)[3];
+function buildPreview(){const v=JSON.parse(clean());(v.projects||[]).forEach((p,i)=>{if(data.projects[i]._preview)p.image=data.projects[i]._preview});window.PREVIEW_SITE=v}
+function preview(now){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{buildPreview();try{pvY=frame.contentWindow.scrollY||0}catch(e){}
+ const src='../?preview=1'+pvHash();$('#pvUrl').textContent=SITE_URL.replace('https://','')+pvHash().replace('#home','');
+ if(frame.getAttribute('src')===src){try{frame.contentWindow.location.reload()}catch(e){frame.src=src}}else frame.setAttribute('src',src)},now?0:500)}
+frame.addEventListener('load',()=>{try{frame.contentWindow.scrollTo(0,pvY)}catch(e){}});
+function fit(){const W=stage.clientWidth,H=stage.clientHeight;if(!W)return;
+ if(dev==='desk'){const s=W/1440;Object.assign(frame.style,{width:'1440px',height:H/s+'px',left:'0px',transform:`scale(${s})`})}
+ else{const s=Math.min(1,(H-32)/844);Object.assign(frame.style,{width:'390px',height:'844px',left:(W-390*s)/2+'px',transform:`scale(${s})`})}
+ stage.classList.toggle('mob',dev==='mob')}
+new ResizeObserver(fit).observe(stage);
+$('#dev').onclick=e=>{const b=e.target.closest('[data-dev]');if(!b)return;dev=b.dataset.dev;document.querySelectorAll('#dev button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit();pvY=0;preview(true)};
+$('#pvTgl').onclick=()=>{const a=$('#app');a.classList.toggle('nopv');$('#pvTgl').textContent=a.classList.contains('nopv')?'Show preview':'Hide preview';fit()};
+$('#pvReload').onclick=()=>preview(true);
 
 // ---------- events
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render();scrollTo(0,0)}});
-const keepOpen=()=>document.querySelectorAll('.proj').forEach(d=>{const p=data.projects[+d.dataset.i];if(p)p._open=d.open});
-$('#panel').addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(p==null)return;let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number')v=+v||'';setP(data,p,v);markDirty()});
-$('#panel').addEventListener('change',e=>{const t=e.target;
- if(t.dataset.cat){const p=data.projects[+t.dataset.i];p.categories=CATS.filter(c=>c===t.dataset.cat?t.checked:(p.categories||[]).includes(c));markDirty()}
- if(t.dataset.p&&t.tagName==='SELECT'){setP(data,t.dataset.p,t.value);markDirty()}
- if(t.dataset.up!=null&&t.files[0]){const i=+t.dataset.up,p=data.projects[i],path=`work/${slug(p.name)}-${Date.now().toString(36)}.jpg`;status('Uploading image…');
-  uploadImage(t.files[0],path).then(pv=>{p.image=path;p._preview=pv;keepOpen();markDirty();render();toast('Image uploaded. Click "Save & publish" to use it.')}).catch(err=>status('Upload failed: '+err.message,'bad'))}
- if(t.id==='pfup'&&t.files[0]){status('Uploading photo…');uploadImage(t.files[0],'profile.jpg').then(pv=>{$('#pfpv').style.backgroundImage=`url(${pv})`;status(dirty?'Unsaved changes':'Photo updated — live in 1–2 minutes',dirty?'dirty':'ok');toast('Photo uploaded.')}).catch(err=>status('Upload failed: '+err.message,'bad'))}
-});
-$('#panel').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.mv){e.preventDefault();keepOpen();const i=+t.dataset.i,j=i+ +t.dataset.mv,a=data.projects;[a[i],a[j]]=[a[j],a[i]];markDirty();render()}
- if(t.dataset.add){keepOpen();const arr=getP(data,t.dataset.add)||(setP(data,t.dataset.add,[]),getP(data,t.dataset.add));arr.push(JSON.parse(t.dataset.shape));markDirty();render()}
- if(t.dataset.del){keepOpen();getP(data,t.dataset.del).splice(+t.dataset.i,1);markDirty();render()}
- if(t.hasAttribute('data-addp')){keepOpen();data.projects.unshift({name:'New project',description:'',year:new Date().getFullYear(),code:'NEW',categories:[],tag:'',details:'',image:'',links:[],_open:true});markDirty();render()}
- if(t.dataset.delp!=null){if(!confirmDel(t,data.projects[+t.dataset.delp].name))return;keepOpen();data.projects.splice(+t.dataset.delp,1);markDirty();render()}
-});
-function confirmDel(b,n){if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent='Click again to delete "'+n+'"';setTimeout(()=>{delete b.dataset.armed;b.textContent='Delete project'},3000);return false}
-// strip private fields before saving
-const origStringify=JSON.stringify;JSON.stringify=(v,r,s)=>origStringify(v,r||((k,x)=>k.startsWith('_')?undefined:x),s);
+$('#side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){const old=pvHash();tab=b.dataset.tab;render();$('#ed').scrollTop=0;if(pvHash()!==old){pvY=0;preview(true)}}
+ if(b.id==='logout'){if(!arm(b,'Click again to sign out'))return;store.del('pf_token');token='';data=null;dirty=false;showLogin('Signed out.')}
+ if(b.id==='discard'){if(!dirty){toast('Nothing to discard.');return}if(!arm(b,'Click again to discard'))return;boot()}});
+const ED=$('#ed');
+ED.addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(p==null)return;let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number')v=+v||'';setP(data,p,v);markDirty();
+ if(t.type==='checkbox')render();
+ const card=t.closest('.proj');if(card&&/\.(name|description|year)$/.test(p)){const q=data.projects[+card.dataset.i];card.querySelector('.pt b').textContent=q.name||'Untitled';card.querySelector('.pt span').textContent=[q.description,q.year,(q.categories||[]).join(', ')].filter(Boolean).join(' · ')}});
+ED.addEventListener('change',e=>{const t=e.target;
+ if(t.tagName==='SELECT'&&t.dataset.p){setP(data,t.dataset.p,t.value);markDirty()}
+ if(t.dataset.up!=null&&t.files[0])doCover(+t.dataset.up,t.files[0]);
+ if(t.hasAttribute('data-photoin')&&t.files[0])doPhoto(t.files[0])});
+ED.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.chip!=null){e.preventDefault();addChip(e.target.dataset.chip)}});
+function addChip(path){const inp=ED.querySelector(`[data-chip="${path}"]`),v=inp.value.trim();if(!v)return;arr(path).push(v);markDirty();render();ED.querySelector(`[data-chip="${path}"]`).focus()}
+function arm(b,msg){if(b.dataset.armed)return true;b.dataset.armed=1;const o=b.innerHTML;b.classList.add('armed');b.textContent=msg;setTimeout(()=>{if(!b.isConnected)return;delete b.dataset.armed;b.classList.remove('armed');b.innerHTML=o},3000);return false}
+ED.addEventListener('click',e=>{const t=e.target.closest('button,[data-tglp]');if(!t)return;
+ if(t.dataset.tglp!=null){if(e.target.closest('.grip'))return;const p=data.projects[+t.dataset.tglp];p._open=!p._open;render();return}
+ if(t.dataset.chipadd)addChip(t.dataset.chipadd);
+ if(t.dataset.add){arr(t.dataset.add).push(JSON.parse(t.dataset.shape));markDirty();render()}
+ if(t.dataset.del){arr(t.dataset.del).splice(+t.dataset.i,1);markDirty();render()}
+ if(t.dataset.cat){const p=data.projects[+t.dataset.i],on=t.getAttribute('aria-pressed')!=='true';p.categories=CATS.filter(c=>c===t.dataset.cat?on:(p.categories||[]).includes(c));markDirty();render()}
+ if(t.hasAttribute('data-addp')){data.projects.forEach(p=>p._open=false);data.projects.unshift({name:'New project',description:'',year:new Date().getFullYear(),code:'NEW',categories:[],tag:'',details:'',image:'',links:[],_open:true});markDirty();render();ED.scrollTop=0}
+ if(t.dataset.delp!=null){if(!arm(t,'Click again to delete'))return;data.projects.splice(+t.dataset.delp,1);markDirty();render()}});
 
-// start
+// images: click or drop
+async function doCover(i,file){const p=data.projects[i],path=`work/${slug(p.name)}-${Date.now().toString(36)}.jpg`;status('Uploading image…','busy');
+ try{p._preview=await uploadImage(file,path);p.image=path;markDirty();render();toast('Image added. Click "Publish changes" to make it live.')}catch(err){status('Upload failed','bad');toast(err.message)}}
+async function doPhoto(file){status('Uploading photo…','busy');
+ try{data._photo=await uploadImage(file,'profile.jpg',800);render();status(dirty?'Unsaved changes':'Photo updated — live in 1–2 min',dirty?'dirty':'ok');toast('Profile photo updated.')}catch(err){status('Upload failed','bad');toast(err.message)}}
+ED.addEventListener('dragover',e=>{const d=e.target.closest('.drop');if(d&&e.dataTransfer.types.includes('Files')){e.preventDefault();d.classList.add('over')}});
+ED.addEventListener('dragleave',e=>{const d=e.target.closest('.drop');if(d)d.classList.remove('over')});
+ED.addEventListener('drop',e=>{const d=e.target.closest('.drop');if(!d||!e.dataTransfer.files[0])return;e.preventDefault();d.classList.remove('over');
+ if(d.dataset.dropi!=null)doCover(+d.dataset.dropi,e.dataTransfer.files[0]);else if(d.hasAttribute('data-photo'))doPhoto(e.dataTransfer.files[0])});
+
+// project reorder by dragging the grip
+let dragI=null;
+ED.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(g)g.closest('.proj').draggable=true});
+ED.addEventListener('dragstart',e=>{const c=e.target.closest?.('.proj');if(!c||!c.draggable)return;dragI=+c.dataset.i;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','')});
+ED.addEventListener('dragover',e=>{if(dragI==null)return;const c=e.target.closest('.proj');if(!c)return;e.preventDefault();ED.querySelectorAll('.dropline').forEach(x=>x.classList.remove('dropline'));c.classList.add('dropline')});
+ED.addEventListener('drop',e=>{if(dragI==null)return;const c=e.target.closest('.proj');e.preventDefault();if(c){const to=+c.dataset.i,a=data.projects,[m]=a.splice(dragI,1);a.splice(to,0,m);markDirty()}dragI=null;render()});
+ED.addEventListener('dragend',()=>{dragI=null;ED.querySelectorAll('.proj').forEach(c=>{c.draggable=false;c.classList.remove('dragging','dropline')})});
+
 token=store.get('pf_token')||'';
 if(token)boot().catch(e=>showLogin('Please sign in again ('+e.message+').'));else showLogin();
 }
